@@ -7,6 +7,18 @@ const COLLECTION_DEADLINE = new Date(
   "2026-12-31T23:59:59.999+05:30"
 );
 
+exports.getMessageCount = async (_req, res) => {
+  try {
+    const count = await Message.countDocuments();
+    return res.json({ count });
+  } catch (error) {
+    console.error("Message count error:", error);
+    return res.status(500).json({
+      message: "Unable to load message count.",
+    });
+  }
+};
+
 exports.createMessage = async (req, res) => {
   try {
     if (Date.now() > COLLECTION_DEADLINE.getTime()) {

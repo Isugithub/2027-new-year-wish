@@ -13,4 +13,9 @@ export const saveMessage = async (messageData) => {
   return response.data;
 };
 
+export const getMessageCount = async () => {
+  const response = await api.get("/messages/count");
+  return response.data.count;
+};
+
 export default api;

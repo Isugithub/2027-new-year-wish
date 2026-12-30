@@ -12,6 +12,7 @@ import { useEffect, useState } from "react";
 import Fireworks from "./components/Fireworks";
 import Countdown from "./components/Countdown";
 import MessageForm from "./components/MessageForm";
+import { getMessageCount } from "./services/api";
 
 const COLLECTION_DEADLINE = new Date(
   "2026-12-31T23:59:59.999+05:30"
@@ -19,6 +20,8 @@ const COLLECTION_DEADLINE = new Date(
 
 function App() {
   const [now, setNow] = useState(Date.now());
+  const [messageCount, setMessageCount] = useState(null);
+  const [messageCountError, setMessageCountError] = useState(false);
 
 useEffect(() => {
   const timer = setInterval(() => {
@@ -26,6 +29,31 @@ useEffect(() => {
   }, 1000);
 
   return () => clearInterval(timer);
+}, []);
+
+useEffect(() => {
+  let active = true;
+
+  const refreshMessageCount = async () => {
+    try {
+      const count = await getMessageCount();
+      if (active) {
+        setMessageCount(count);
+        setMessageCountError(false);
+      }
+    } catch (error) {
+      console.error("Unable to load message count:", error);
+      if (active) setMessageCountError(true);
+    }
+  };
+
+  refreshMessageCount();
+  const timer = setInterval(refreshMessageCount, 30000);
+
+  return () => {
+    active = false;
+    clearInterval(timer);
+  };
 }, []);
 
 const collectionOpen = now < COLLECTION_DEADLINE;
@@ -139,6 +167,16 @@ const collectionOpen = now < COLLECTION_DEADLINE;
 
           <p className="mt-5 text-xs tracking-[0.3em] text-amber-200/70">
             YOUR MEMORY BAG
+          </p>
+          <p
+            aria-live="polite"
+            className="mt-3 text-xs text-gray-400"
+          >
+            {messageCountError
+              ? "Message count unavailable"
+              : messageCount === null
+                ? "Loading message count..."
+                : `${messageCount} ${messageCount === 1 ? "message" : "messages"} in the memory bag`}
           </p>
         </motion.div>
 

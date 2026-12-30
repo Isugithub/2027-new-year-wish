@@ -19,6 +19,7 @@ app.use(express.json({ limit: "10kb" }));
 const messageLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
+  skip: (req) => req.method !== "POST",
   message: {
     message: "Too many submissions. Please try again later.",
   },
