@@ -16,23 +16,18 @@ starting the service with `npm start`.
 
 ## Deploy
 
-Before the first deployment, open the repository's **Settings → Pages** and set
-the build and deployment source to **GitHub Actions**. Then the frontend deploys
-from pushes to `main` using `.github/workflows/deploy-pages.yml`. The Pages site
-URL is:
+Deploy the frontend on Vercel by importing this GitHub repository and setting
+the project root directory to `frontend`. Vercel should use the Vite framework,
+the `npm run build` build command, and `dist` as the output directory.
 
-`https://isugithub.github.io/Midnight-Memory-Bag-2027-New-Year-Wish-/`
-
-The Express API must be hosted separately because GitHub Pages only serves
-static files. To deploy it on Railway:
+The Express API runs separately on Railway:
 
 1. Create a Railway service from this GitHub repository and set its root
    directory to `/backend`.
 2. Add `MONGODB_URI` using a rotated MongoDB credential and set `FRONTEND_URL`
-   to the Pages URL above. Railway provides `PORT`.
+   to the Vercel production URL. Railway provides `PORT`.
 3. Generate a public Railway domain for the API.
-4. Add a repository Actions variable named `VITE_API_URL` with the Railway API
-   base URL ending in `/api`. Push a frontend change or run the Pages workflow
-   manually to rebuild the frontend with that URL.
+4. Add `VITE_API_URL` to the Vercel project's environment variables using the
+   Railway API URL ending in `/api`, then redeploy the frontend.
 
 Never commit `.env` files or database credentials.
