@@ -16,8 +16,10 @@ starting the service with `npm start`.
 
 ## Deploy
 
-The frontend deploys to GitHub Pages from pushes to `main` using
-`.github/workflows/deploy-pages.yml`. The Pages site URL is:
+Before the first deployment, open the repository's **Settings → Pages** and set
+the build and deployment source to **GitHub Actions**. Then the frontend deploys
+from pushes to `main` using `.github/workflows/deploy-pages.yml`. The Pages site
+URL is:
 
 `https://isugithub.github.io/Midnight-Memory-Bag-2027-New-Year-Wish-/`
 
