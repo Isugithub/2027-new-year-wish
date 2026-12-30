@@ -14,7 +14,7 @@ import Countdown from "./components/Countdown";
 import MessageForm from "./components/MessageForm";
 
 const COLLECTION_DEADLINE = new Date(
-  "2026-12-30T23:59:59.999+05:30"
+  "2026-12-31T23:59:59.999+05:30"
 ).getTime();
 
 function App() {

@@ -4,7 +4,7 @@ const Message = require("../models/Message");
 // Collection closes at midnight on December 31,
 // Sri Lankan time.
 const COLLECTION_DEADLINE = new Date(
-  "2026-12-30T23:59:59.999+05:30"
+  "2026-12-31T23:59:59.999+05:30"
 );
 
 exports.createMessage = async (req, res) => {
